@@ -1,0 +1,6 @@
+{
+  "name": "Kiroo SARL — Agence de communication 360° bilingue",
+  "description": "Site vitrine de Kiroo SARL, agence de communication all-services bilingue (Français / Anglais) basée à Parakou, Bénin. Stratégie, identité, audiovisuel, digital, événementiel et formation Kiroo Booster.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

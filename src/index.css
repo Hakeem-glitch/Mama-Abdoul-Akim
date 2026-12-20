@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Haas Grot Disp Trial";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local("Haas Grot Disp Trial"),
+    local("Haas Grot Disp Trial Regular"),
+    url("https://fonts.cdnfonts.com/s/47998/NeueHaasDisplayRoman.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Haas Grot Disp Trial";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src:
+    local("Haas Grot Disp Trial Medium"),
+    url("https://fonts.cdnfonts.com/s/47998/NeueHaasDisplayMediu.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Haas Grot Disp Trial";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src:
+    local("Haas Grot Disp Trial Bold"),
+    url("https://fonts.cdnfonts.com/s/47998/NeueHaasDisplayBold.woff") format("woff");
+}
+
+@theme {
+  --font-display: "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --color-kiroo-red: #E52D2B;
+  --color-kiroo-red-hover: #C82220;
+  --color-kiroo-ink: #111111;
+  --color-kiroo-surface: #F6F6F6;
+}
+
+@layer base {
+  html,
+  html[lang="fr"] {
+    --font-display: "Switzer", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Switzer", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html[lang="en"] {
+    --font-display: "Haas Grot Disp Trial", "Neue Haas Grotesk Display Pro", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Haas Grot Disp Trial", "Neue Haas Grotesk Display Pro", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.bg-kiroo-canvas {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(48% 82% at 6% 45%, rgba(51, 78, 104, 0.2) 0%, rgba(51, 78, 104, 0.06) 45%, transparent 75%),
+    radial-gradient(50% 84% at 94% 50%, rgba(229, 45, 43, 0.16) 0%, rgba(229, 45, 43, 0.05) 45%, transparent 75%);
+}
+
+/* Signature Kiroo pictogram silhouette: 3 soft rounded corners + 1 sweeping bottom-left arc */
+.kiroo-shape {
+  border-radius: 1.5rem 1.5rem 1.5rem 4.25rem;
+}
+
+.kiroo-shape-lg {
+  border-radius: 1.75rem 1.75rem 1.75rem 5.25rem;
+}
+
+.kiroo-shape-media {
+  border-radius: 1.5rem 1.5rem 1.5rem 4.75rem;
+}
+
+.kiroo-shape-sm {
+  border-radius: 0.875rem 0.875rem 0.875rem 2rem;
+}
+
+@keyframes kiroo-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-kiroo-marquee {
+  animation: kiroo-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+@keyframes kiroo-kenburns-a {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes kiroo-kenburns-b {
+  0% {
+    transform: scale(1.08) translate3d(1.5%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kiroo-caption-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-kiroo-kenburns-a {
+  animation: kiroo-kenburns-a 6.5s ease-out forwards;
+  will-change: transform;
+}
+
+.animate-kiroo-kenburns-b {
+  animation: kiroo-kenburns-b 6.5s ease-out forwards;
+  will-change: transform;
+}
+
+.animate-kiroo-caption-in {
+  animation: kiroo-caption-in 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-kiroo-marquee {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
